@@ -1,0 +1,82 @@
+[
+  {
+    "run_id": "run_sqlite_wal_001",
+    "task": "Migrate concurrent worker queue to SQLite storage",
+    "outcome": "recovered",
+    "timestamp": "2026-12-18T09:15:00Z",
+    "tags": ["sqlite", "concurrency"],
+    "errors": [
+      "sqlite3.OperationalError: database is locked"
+    ],
+    "steps": [
+      {
+        "tool": "pytest",
+        "action": "Run parallel write integration test",
+        "status": "failed",
+        "error": "sqlite3.OperationalError: database is locked"
+      },
+      {
+        "tool": "edit_file",
+        "action": "Enable PRAGMA journal_mode=WAL and set busy_timeout=5000",
+        "status": "success"
+      },
+      {
+        "tool": "pytest",
+        "action": "Re-run parallel write integration test",
+        "status": "success"
+      }
+    ],
+    "resolution": "Enable WAL mode (PRAGMA journal_mode=WAL) and configure busy_timeout=5000ms before concurrent writes."
+  },
+  {
+    "run_id": "run_api_retry_002",
+    "task": "Sync GitHub release metadata via REST API",
+    "outcome": "failure",
+    "timestamp": "2026-12-18T11:30:00Z",
+    "tags": ["github", "rate-limit"],
+    "errors": [
+      "HTTP 429 Too Many Requests: secondary rate limit exceeded"
+    ],
+    "steps": [
+      {
+        "tool": "http_get",
+        "action": "Fetch release assets in tight loop",
+        "status": "failed",
+        "error": "HTTP 429 Too Many Requests"
+      },
+      {
+        "tool": "http_get",
+        "action": "Retry immediately without backoff",
+        "status": "failed",
+        "error": "HTTP 429 Too Many Requests"
+      }
+    ],
+    "resolution": "Respect Retry-After header and apply exponential backoff with jitter instead of immediate retries."
+  },
+  {
+    "run_id": "run_docker_build_003",
+    "task": "Build minimal Python microservice Docker image",
+    "outcome": "success",
+    "timestamp": "2026-12-19T08:00:00Z",
+    "tags": ["docker", "python", "ci"],
+    "errors": [],
+    "steps": [
+      {
+        "tool": "edit_file",
+        "action": "Use multi-stage Dockerfile with python:3.13-slim builder and runtime stages",
+        "status": "success"
+      },
+      {
+        "tool": "shell",
+        "action": "Run docker build --no-cache and verify image size under 120MB",
+        "status": "success"
+      },
+      {
+        "tool": "shell",
+        "action": "Execute container healthcheck smoke test",
+        "status": "success"
+      }
+    ],
+    "resolution": "Use multi-stage python:3.13-slim builds and smoke-test the healthcheck endpoint in CI."
+  }
+]

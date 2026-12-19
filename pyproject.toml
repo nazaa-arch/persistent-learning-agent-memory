@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persistent-learning-agent-memory"
+version = "0.1.0"
+description = "Hindsight-style persistent learning agent memory engine backed by SQLite FTS5, extracting lessons learned, anti-patterns, and playbooks from task execution traces."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Muhammad Naza Firmansyah" }
+]
+keywords = ["ai-agents", "memory", "mcp", "sqlite", "fts5", "hindsight", "learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+hindsight-memory = "hindsight_memory.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hindsight_memory*"]
