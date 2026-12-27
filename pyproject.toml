@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persistent-learning-agent-memory"
-version = "0.1.0"
+version = "1.0.0"
 description = "Hindsight-style persistent learning agent memory engine backed by SQLite FTS5, extracting lessons learned, anti-patterns, and playbooks from task execution traces."
 readme = "README.md"
 license = { text = "MIT" }
